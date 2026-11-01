@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class bomb : MonoBehaviour
 {
-    public float fallSpeed = 4f;
-    public int scorePenalty = 3;
+    public float fallSpeed = 7f;
+    public int scorePenalty = 0;
 
     void Update()
     {
@@ -17,10 +17,16 @@ public class bomb : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
+
         if (other.GetComponent<catcher>() != null)
         {
             if (GameManager.Instance != null)
-                GameManager.Instance.AddScore(-scorePenalty);
+            {
+                if (scorePenalty > 0)
+                    GameManager.Instance.AddScore(-scorePenalty);
+                GameManager.Instance.LoseLife(1);
+            }
             Destroy(gameObject);
         }
     }

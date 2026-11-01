@@ -30,7 +30,7 @@ A fast-paced 2D arcade reflex game built with Unity 6 and the Universal Render P
 ## Gameplay & Controls
 
 ### Objective
-Catch as many golden coins as possible before the 60-second countdown expires. Avoid falling bombs that deduct your score.
+Catch as many golden coins as possible before the 60-second countdown expires while dodging falling bombs. You start with 3 lives; catching a bomb subtracts 1 life, and losing all lives ends the game.
 
 ### Controls
 
@@ -167,6 +167,7 @@ The components are exposed with developer-friendly parameters for easy balance t
 | Parameter | Default | Description |
 |---|---|---|
 | `timeLimit` | 60f | Duration of a game round in seconds |
+| `maxLives` | 3 | Number of lives the player starts with |
 
 ### Spawner (`spawner.cs`)
 | Parameter | Default | Description |
@@ -187,8 +188,8 @@ The components are exposed with developer-friendly parameters for easy balance t
 ### Hazard (`bomb.cs`)
 | Parameter | Default | Description |
 |---|---|---|
-| `fallSpeed` | 4.0f | Downward movement speed |
-| `scorePenalty` | 3 | Points deducted upon contact |
+| `fallSpeed` | 7.0f | Downward movement speed |
+| `scorePenalty` | 0 | Optional score points deducted upon contact (lives are deducted via `LoseLife`) |
 
 ### Collectible (`coinDrop.cs`)
 | Parameter | Default | Description |

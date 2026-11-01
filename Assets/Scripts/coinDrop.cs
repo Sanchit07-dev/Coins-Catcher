@@ -16,6 +16,8 @@ public class coinDrop : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (GameManager.Instance != null && GameManager.Instance.isGameOver) return;
+
         if (other.GetComponent<catcher>() != null)
         {
             if (GameManager.Instance != null)

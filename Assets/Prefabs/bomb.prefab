@@ -108,8 +108,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f79f31e11bac1452f91d9fa947d29973, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::bomb
-  fallSpeed: 4
-  scorePenalty: 3
+  fallSpeed: 7
+  scorePenalty: 0
 --- !u!50 &3211660238458057262
 Rigidbody2D:
   serializedVersion: 5

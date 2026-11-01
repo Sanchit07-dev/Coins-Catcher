@@ -5,22 +5,26 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     public float timeLimit = 60f;
+    public int maxLives = 3;
     public bool isGameOver;
 
     int score;
+    int lives;
     int highScore;
     bool newHigh;
     float timeLeft;
     bool started;
     float overTime;
 
-    GUIStyle titleStyle, subStyle, hudStyle, overStyle, rankStyle;
+    GUIStyle titleStyle, subStyle, hudStyle, overStyle, rankStyle, livesStyle;
     Texture2D dim;
 
     void Awake()
     {
         Instance = this;
         timeLeft = timeLimit;
+        if (maxLives <= 0) maxLives = 3;
+        lives = maxLives;
         Time.timeScale = 0f;
         highScore = PlayerPrefs.GetInt("highScore", 0);
 
@@ -64,6 +68,22 @@ public class GameManager : MonoBehaviour
         if (score < 0) score = 0;
     }
 
+    public void LoseLife(int amount = 1)
+    {
+        if (isGameOver) return;
+        lives -= amount;
+        if (lives <= 0)
+        {
+            lives = 0;
+            GameOver();
+        }
+    }
+
+    public int GetLives()
+    {
+        return lives;
+    }
+
     public void GameOver()
     {
         if (isGameOver) return;
@@ -97,6 +117,9 @@ public class GameManager : MonoBehaviour
         hudStyle.fontStyle = FontStyle.Bold;
         hudStyle.normal.textColor = new Color(1f, 0.92f, 0.2f);
 
+        livesStyle = new GUIStyle(hudStyle);
+        livesStyle.normal.textColor = new Color(1f, 0.35f, 0.35f);
+
         overStyle = new GUIStyle(titleStyle);
         overStyle.fontSize = 90;
 
@@ -124,12 +147,13 @@ public class GameManager : MonoBehaviour
             GUI.DrawTexture(new Rect(0, 0, w, h), dim);
             GUI.Label(new Rect(0, h / 2 - 100, w, 100), "GAME START", titleStyle);
             GUI.Label(new Rect(0, h / 2, w, 50), "Press SPACE or click to play", subStyle);
-            GUI.Label(new Rect(0, h / 2 + 50, w, 50), "Catch coins, avoid bombs. You have " + Mathf.RoundToInt(timeLimit) + " seconds", subStyle);
+            GUI.Label(new Rect(0, h / 2 + 50, w, 50), "Catch coins, avoid bombs (" + maxLives + " Lives) | " + Mathf.RoundToInt(timeLimit) + "s", subStyle);
             return;
         }
 
         GUI.Label(new Rect(20, 20, 400, 50), "Score: " + score, hudStyle);
         GUI.Label(new Rect(20, 60, 400, 50), "Time: " + Mathf.CeilToInt(timeLeft), hudStyle);
+        GUI.Label(new Rect(20, 100, 400, 50), "Lives: " + lives, livesStyle);
 
         if (!isGameOver) return;
 
