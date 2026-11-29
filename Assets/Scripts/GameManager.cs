@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     int lives;
     int highScore;
     bool newHigh;
+    bool instantGameOver;
     float timeLeft;
     bool started;
     float overTime;
@@ -87,6 +88,9 @@ public class GameManager : MonoBehaviour
 
     public void NukeHit()
     {
+        if (isGameOver) return;
+        lives = 0;
+        instantGameOver = true;
         GameOver();
     }
 
@@ -99,7 +103,8 @@ public class GameManager : MonoBehaviour
     {
         if (isGameOver) return;
         isGameOver = true;
-        overTime = Time.time;
+        // Nukes should show the complete game-over screen on the first rendered frame.
+        overTime = Time.time - (instantGameOver ? 2f : 0f);
 
         if (score > highScore)
         {
