@@ -810,7 +810,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4212828a126f24532ae62d0807436d59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  timeLimit: 60
+  timeLimit: 120
   maxLives: 3
   isGameOver: 0
 --- !u!4 &1497719850
@@ -859,10 +859,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::spawner
   coinPrefab: {fileID: 3283782894904719968, guid: bbb297db916e34dd587d0689901205da, type: 3}
   bombPrefab: {fileID: 2034853254251840457, guid: bf32125475d064e44b1bf89e31fbdbbd, type: 3}
+  lifePrefab: {fileID: 96191180557092156, guid: 2a65681d703046f492f6f0fc6d6f6afc, type: 3}
+  nukePrefab: {fileID: 1574597831464489092, guid: 9631f4ae543b47c896a83ab0d08a0ecb, type: 3}
   spawnInterval: 0.8
   xRange: 8
   spawnY: 6
   bombChance: 0.25
+  lifeChance: 0.1
+  nukeChance: 0.05
 --- !u!4 &2062403473
 Transform:
   m_ObjectHideFlags: 0

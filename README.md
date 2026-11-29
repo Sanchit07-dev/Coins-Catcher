@@ -1,6 +1,6 @@
 # Coin Catcher 2D
 
-A fast-paced 2D arcade reflex game built with Unity 6 and the Universal Render Pipeline (URP). Players control a dynamic catcher to collect falling golden coins while dodging dangerous bombs within a 60-second challenge window. Features persistent high-score tracking, responsive multi-voice audio, animated UI states, and a performance-based ranking tier.
+A fast-paced 2D arcade reflex game built with Unity 6 and the Universal Render Pipeline (URP). Players control a dynamic catcher to collect falling golden coins while dodging dangerous bombs within a 120-second challenge window. Features persistent high-score tracking, responsive multi-voice audio, animated UI states, and a performance-based ranking tier.
 
 ---
 
@@ -30,7 +30,7 @@ A fast-paced 2D arcade reflex game built with Unity 6 and the Universal Render P
 ## Gameplay & Controls
 
 ### Objective
-Catch as many golden coins as possible before the 60-second countdown expires while dodging falling bombs. You start with 3 lives; catching a bomb subtracts 1 life, and losing all lives ends the game.
+Catch as many golden coins as possible before the 120-second countdown expires while dodging falling bombs. You start with 3 lives; catching a bomb subtracts 1 life, and losing all lives ends the game.
 
 ### Controls
 
@@ -46,8 +46,8 @@ Catch as many golden coins as possible before the 60-second countdown expires wh
 ## Scoring & Ranking System
 
 - Coin Collected: +1 Point
-- Bomb Hit: -3 Points (Score cannot drop below 0)
-- Time Limit: 60 Seconds
+- Bomb Hit: lose 1 life; lose all lives and the game ends. Nuke Hit: immediate game over. Life pickups restore 1 life up to the maximum.
+- Time Limit: 120 Seconds
 
 At the end of the match, players are evaluated based on their final score:
 
@@ -74,6 +74,8 @@ flowchart TD
     subgraph Spawner System
         SP[Spawner] -->|Instantiates| Coin[coin.prefab]
         SP -->|Instantiates| Bomb[bomb.prefab]
+        SP -->|Instantiates| Life[life.prefab]
+        SP -->|Instantiates| Nuke[nuke.prefab]
     end
 
     subgraph Player Layer

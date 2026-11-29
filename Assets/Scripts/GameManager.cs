@@ -4,7 +4,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public float timeLimit = 60f;
+    public float timeLimit = 120f;
     public int maxLives = 3;
     public bool isGameOver;
 
@@ -77,6 +77,17 @@ public class GameManager : MonoBehaviour
             lives = 0;
             GameOver();
         }
+    }
+
+    public void AddLife(int amount = 1)
+    {
+        if (isGameOver || amount <= 0) return;
+        lives = Mathf.Min(maxLives, lives + amount);
+    }
+
+    public void NukeHit()
+    {
+        GameOver();
     }
 
     public int GetLives()
