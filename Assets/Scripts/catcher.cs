@@ -16,4 +16,16 @@ public class catcher : MonoBehaviour
         pos.x = Mathf.Clamp(pos.x, -limit, limit);
         transform.position = pos;
     }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        nukeBomb nuke = other.GetComponentInParent<nukeBomb>();
+        if (nuke != null) nuke.HitCatcher();
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        nukeBomb nuke = collision.collider.GetComponentInParent<nukeBomb>();
+        if (nuke != null) nuke.HitCatcher();
+    }
 }
